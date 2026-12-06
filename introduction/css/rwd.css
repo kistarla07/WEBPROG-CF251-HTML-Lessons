@@ -3,8 +3,10 @@
 }
 
 body {
-  font-family: "Lucida Sans", sans-serif;
+  font-family: "Times New Roman", sans-serif;
   font-size: 17px;
+  background-color: #F0BBB9;
+  color: black;
 }
 
 .grid-container {
