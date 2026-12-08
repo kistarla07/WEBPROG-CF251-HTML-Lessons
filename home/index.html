@@ -1,73 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Kester Varona | Profile</title>
-<link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kester Varona – Profile</title>
+<meta name="claude:search" content="A personal profile website with a cream hero covered in colorful hand-drawn flowers and a brown navigation bar. Visitors use the About, Education, Skills, Experience, Music and Gallery links to scroll between sections, and can open gallery tiles in a lightbox. Similar to a student portfolio or one-page resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<h1>Personal Profile Web Page</h1>
- 
-<p>
-  <a href="#about">About Me</a> |
-  <a href="#hobbies">Hobbies</a> |
-  <a href="#gallery">Gallery</a> |
-  <a href="https://www.apc.edu.ph" target="_blank">Asia Pacific College</a>
-</p>
- 
-<div id="about">
-  <h2>About Me</h2>
-  <p>I am <span>Nagid Kester B. Varona</span></p>
-  <p>I study at Asia Pacific College currently in the second year of college</p>
-  <p>My Course is Bachelor of Science in Computer Science with Specialization in Cybersecurity and Forensics</p>
-  <p class="highlight">Code code code code</p>
-</div>
- 
-<div>
-  <h2>Quick Facts</h2>
-  <table>
-    <tr>
-      <th>Item</th>
-      <th>Details</th>
-    </tr>
-    <tr>
-      <td>Name</td>
-      <td>Nagid Kester B. Varona</td>
-    </tr>
-    <tr>
-      <td>School</td>
-      <td>Asia Pacific College</td>
-    </tr>
-    <tr>
-      <td>Year Level</td>
-      <td>2nd Year</td>
-    </tr>
-    <tr>
-      <td>Course</td>
-      <td>BS Computer Science (Cybersecurity and Forensics)</td>
-    </tr>
-  </table>
-</div>
- 
-<div id="hobbies">
-  <h2>Hobbies &amp; Interests</h2>
-  <ul>
-    <li>Sleeping</li>
-    <li>Coding</li>
-  </ul>
- 
-  <h2>Goals in Life</h2>
-  <ol>
-    <li>Contentment</li>
-  </ol>
-</div>
- 
-<div id="gallery" class="center">
-  <h2>Picture Gallery</h2>
-  <p>
-    <img src="https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled" alt="michael jackson thriller" width="600" height="600">
-  </p>
+<header>
+  <div class="bar">
+    <button class="brand" data-go="top" aria-label="Back to top">Kester</button>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode"></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h1>Hey, I'm Kester</h1>
+      <p>Welcome to my Personal Profile Webpage</p>
+    </div>
+  </section>
+
+  <section class="page" id="about">
+    <h2>About</h2>
+    <p class="lead">I'm currently a student at Asia Pacific College pursuing a degree in Computer Science with Specialization in Cybersecurity and Forensics aspiring to be skilled in programming, fullstack development, and cybersecurity.</p>
+    <div class="fact-box" id="factBox">
+      <div class="fact-flower" id="factFlower" aria-hidden="true"></div>
+      <div class="fact-body">
+        <p class="fact-label">Random facts about me</p>
+        <p class="fact-text" id="factText" aria-live="polite">Press the button to learn something about me.</p>
+        <div class="fact-actions">
+          <button class="fact-btn" id="factBtn" type="button">Surprise me</button>
+          <span class="fact-count" id="factCount"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="education">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li><h3>Asia Pacific College</h3><span>BSCSSF · 2025 – Present</span></li>
+      <li><h3>Asia Pacific College</h3><span>STEM · 2023 – 2025</span></li>
+      <li><h3>Domini Angelicus Integrated School</h3><span>2019 – 2023</span></li>
+    </ul>
+  </section>
+
+  <section class="page" id="skills">
+    <h2>Skills</h2>
+    <div class="pills" id="skillFilters" role="group" aria-label="Filter skills"></div>
+    <div class="skills" id="skillGrid"></div>
+  </section>
+
+  <section class="page" id="experience">
+    <h2>Experience</h2>
+    <div class="chips" role="group" aria-label="Filter experience">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="web" aria-pressed="false">Web</button>
+      <button class="chip" data-filter="school" aria-pressed="false">School</button>
+    </div>
+    <div class="grid">
+      <article class="card" data-type="web"><h3>Personal Profile Webpage</h3><p>This site, built with HTML, CSS and JavaScript.</p></article>
+      <article class="card" data-type="web"><h3>Project title</h3><p>One line about what it does and what you used.</p></article>
+      <article class="card" data-type="school"><h3>Project title</h3><p>One line about what it does and what you used.</p></article>
+    </div>
+  </section>
+
+  <section class="page" id="music">
+    <h2>Music</h2>
+    <p class="lead">Songs I’m listening to.</p>
+    <div class="songs" id="songList"></div>
+  </section>
+
+  <section class="page" id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+</main>
+
+<footer>© 2026 Nagid Kester B. Varona</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
+  <div class="panel" id="panel">
+    <div id="lbFlower"></div>
+    <p id="caption"></p>
+    <button id="closeLb">Close</button>
+  </div>
 </div>
 
+<script src="js/script.js"></script>
 </body>
 </html>
