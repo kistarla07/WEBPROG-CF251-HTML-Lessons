@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kester Varona – Profile</title>
-<meta name="claude:search" content="A personal profile website with a cream hero covered in colorful hand-drawn flowers and a brown navigation bar. Visitors use the About, Education, Skills, Experience, Music and Gallery links to scroll between sections, and can open gallery tiles in a lightbox. Similar to a student portfolio or one-page resume site.">
+<title>Kester Varona | Profile</title>
+<meta name="claude:search" content="A personal profile website with a cream hero covered in colorful hand-drawn flowers and a brown navigation bar. Visitors use the About, Education, Skills, Experience, Music, Gallery and Contact links to scroll between sections, and can open gallery tiles in a lightbox. Similar to a student portfolio or one-page resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header>
   <div class="bar">
@@ -24,6 +25,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#music">Music</a></li>
         <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
         <li><button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode"></button></li>
       </ul>
     </nav>
@@ -33,14 +35,29 @@
 <main>
   <section class="hero" id="top">
     <div class="hero-text">
+      <button class="hero-flip" id="heroFlip" type="button" aria-pressed="false" aria-label="Flip my photo">
+        <span class="flip-inner">
+          <img class="hero-photo front" src="images/gradpic.jpg" alt="Photo of Kester" width="160" height="160" onerror="this.style.display='none'">
+          <img class="hero-photo back" src="images/theoneasteregg.jpg" alt="Another photo of Kester" width="160" height="160" onerror="document.getElementById('heroFlip').disabled=true;this.remove()">
+        </span>
+      </button>
       <h1>Hey, I'm Kester</h1>
       <p>Welcome to my Personal Profile Webpage</p>
+      <p class="tagline" id="tagline"></p>
     </div>
   </section>
 
   <section class="page" id="about">
     <h2>About</h2>
-    <p class="lead">I'm currently a student at Asia Pacific College pursuing a degree in Computer Science with Specialization in Cybersecurity and Forensics aspiring to be skilled in programming, fullstack development, and cybersecurity.</p>
+
+    <div class="about-intro">
+      <div class="about-photo">
+        <div class="photo-halo" id="photoHalo" aria-hidden="true"></div>
+        <img class="photo-img" src="images/kester.jpg" alt="Photo of Kester" width="400" height="400" loading="lazy" onerror="this.closest('.about-photo').hidden=true">
+      </div>
+      <p class="lead">I'm currently a student at Asia Pacific College pursuing a degree in Computer Science with Specialization in Cybersecurity and Forensics aspiring to be skilled in programming, fullstack development, and cybersecurity.</p>
+    </div>
+
     <div class="fact-box" id="factBox">
       <div class="fact-flower" id="factFlower" aria-hidden="true"></div>
       <div class="fact-body">
@@ -84,14 +101,23 @@
   </section>
 
   <section class="page" id="music">
-    <h2>Music</h2>
-    <p class="lead">Songs I’m listening to.</p>
+    <h2>Music <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
+    <p class="lead">Get to know me through songs I listen to.</p>
     <div class="songs" id="songList"></div>
   </section>
 
   <section class="page" id="gallery">
     <h2>Gallery</h2>
     <div class="gallery" id="galleryGrid"></div>
+  </section>
+  <section class="page" id="contact">
+    <h2>Contact</h2>
+    <p class="lead">You can reach out and communicate through the cards below.</p>
+    <div class="contact-grid">
+      <button class="card contact-card" type="button" data-copy="nbvarona@student.apc.edu.ph"><h3>Email</h3><p>nbvarona@student.apc.edu.ph</p></button>
+      <a class="card contact-card" href="https://github.com/kistarla07" target="_blank" rel="noopener noreferrer"><h3>GitHub</h3><p>kistarla07</p></a>
+      <a class="card contact-card" href="https://www.linkedin.com/in/kester-varona-732756288/" target="_blank" rel="noopener noreferrer"><h3>LinkedIn</h3><p>Kester Varona</p></a>
+    </div>
   </section>
 </main>
 
@@ -104,6 +130,8 @@
     <button id="closeLb">Close</button>
   </div>
 </div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"></button>
 
 <script src="js/script.js"></script>
 </body>

@@ -7,8 +7,8 @@ const FLOWERS = [
   ["Red",      "#be343b","#c17b36",12, 19, 36,  15],
   ["Slate",    "#566181","#b8c9de",12, 67, 40, -20],
   ["Cloud",    "#f1eeeb","#e2cba0",11,  6, 55,  10],
-  ["Clay",     "#d6977a","#ffffff",12.5,27, 65, -5],
-  ["Lavender", "#ad9bc8","#f1d9b3",13, 59, 69,  12],
+  ["Clay",     "#d6977a","#ffffff",12.5,27, 72, -5],
+  ["Lavender", "#ad9bc8","#f1d9b3",13, 59, 74,  12],
   ["Rose",     "#e5a0b0","#f8e79a",12, 81, 58, -8]
 ];
 
@@ -41,32 +41,134 @@ FLOWERS.forEach(([name,c,k,s,l,t,r]) => {
   hero.appendChild(b);
 });
 
-// gallery tiles + lightbox
+// gallery: your photos + lightbox
+// Each photo can be written two ways:
+//   short: ["images/gallery/a.jpg", "Caption"]
+//   full:  { src, caption, pos, size, back, backPos, backCaption }
+//     pos / backPos : which part of the photo stays visible, e.g. "center top", "center 20%", "70% 30%"
+//     size          : "wide" (2 across), "tall" (2 down) or "big" (2 x 2). Leave it out for a normal tile.
+//     back          : a second photo. Clicking the tile flips it to show this one (the easter egg).
+const PHOTOS = [
+  ["images/family.jpg", "Family photo with parents, brother, sister-in-law, and niece."],
+  { src: "images/theon.jpg", caption: "My cat Theon", pos: "center", back: "images/baby.jpg", backCaption: "hihihi💗" },
+  ["images/shs.jpg", "Christmas party with classmates and adviser during Senior High School at APC."],
+  ["images/gang.jpg", "Graduation photoshoot with friends (insert Baste and Richard)."],
+  ["images/gym.jpg", "In the gym with our coach friend."],
+  ["images/me.jpg", "Me, no filter."]
+];
+const ITEMS = PHOTOS.map(p => Array.isArray(p) ? { src: p[0], caption: p[1] || "" } : p);
+
 const grid = document.getElementById("galleryGrid");
 const lb = document.getElementById("lightbox");
-const panel = document.getElementById("panel");
 const caption = document.getElementById("caption");
-let lastFocus = null;
-FLOWERS.forEach(([name,c,k]) => {
-  const t = document.createElement("button");
-  t.className = "tile";
-  t.style.cssText = `--c:${c};--k:${k}`;
-  t.setAttribute("aria-label", "Open " + name);
-  t.innerHTML = bloom(c, k);
-  t.addEventListener("click", () => {
-    lastFocus = t;
-    panel.style.cssText = `--c:${c};--k:${k}`;
-    caption.textContent = name;
-    document.getElementById("lbFlower").innerHTML = bloom(c, k);
-    lb.classList.add("open");
-    document.getElementById("closeLb").focus();
-  });
+const lbImg = document.getElementById("lbFlower");
+let lastFocus = null, photoIdx = 0, lbBack = false;
+
+function navBtn(cls, label, text, step){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "lb-nav " + cls;
+  b.setAttribute("aria-label", label);
+  b.textContent = text;
+  b.addEventListener("click", e => { e.stopPropagation(); showPhoto(photoIdx + step); });
+  return b;
+}
+const prevBtn = navBtn("prev", "Previous photo", "‹", -1);
+const nextBtn = navBtn("next", "Next photo", "›", 1);
+
+// shows a photo in the large view; clicking it flips to the hidden photo (if it has a "back")
+function showPhoto(i, back, flipIn){
+  photoIdx = (i + ITEMS.length) % ITEMS.length;
+  const p = ITEMS[photoIdx];
+  lbBack = !!(back && p.back);
+  const text = (lbBack ? (p.backCaption || p.caption) : p.caption) || "";
+  const im = new Image();
+  im.src = lbBack ? p.back : p.src;
+  im.alt = text;
+  if(p.back){
+    im.style.cursor = "pointer";
+    im.title = "Click to flip";
+    im.addEventListener("click", () => {
+      im.style.transition = "transform .18s ease-in";
+      im.style.transform = "rotateY(90deg)";
+      setTimeout(() => showPhoto(photoIdx, !lbBack, true), 180);
+    });
+  }
+  if(flipIn){
+    im.style.transform = "rotateY(-90deg)";
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      im.style.transition = "transform .18s ease-out";
+      im.style.transform = "none";
+    }));
+  }
+  lbImg.innerHTML = "";
+  lbImg.appendChild(im);
+  if(ITEMS.length > 1) lbImg.append(prevBtn, nextBtn);
+  caption.textContent = text + (text ? "  " : "") + "(" + (photoIdx + 1) + " of " + ITEMS.length + ")";
+}
+
+function openPhoto(i, returnFocusTo){
+  lastFocus = returnFocusTo;
+  showPhoto(i, false);
+  lb.classList.add("open");
+  document.getElementById("closeLb").focus();
+}
+
+function faceImg(src, alt, cls, pos){
+  const im = new Image();
+  im.className = "face " + cls;
+  im.src = src;
+  im.alt = alt || "";
+  im.loading = "lazy";
+  im.draggable = false;
+  if(pos) im.style.objectPosition = pos;
+  return im;
+}
+
+ITEMS.forEach((p, i) => {
+  const t = document.createElement("figure");
+  t.className = "tile photo" + (p.size ? " " + p.size : "");
+  t.style.rotate = (Math.random() * 4 - 2).toFixed(1) + "deg"; // slight scrapbook tilt
+
+  const flip = document.createElement("div");
+  flip.className = "flip";
+  const front = faceImg(p.src, p.caption, "front", p.pos);
+  front.onerror = () => t.remove(); // hides the tile if the file isn't found
+  flip.appendChild(front);
+  t.appendChild(flip);
+
+  // load the hidden photo ahead of time so the flip in the large view is instant
+  if(p.back){
+    const pre = new Image();
+    pre.onerror = () => { console.warn("Hidden photo not found:", p.back); p.back = null; };
+    pre.src = p.back;
+  }
+
+  if(p.caption){
+    const cap = document.createElement("figcaption");
+    cap.textContent = p.caption;
+    t.appendChild(cap);
+  }
+
+  const hit = document.createElement("button");
+  hit.type = "button";
+  hit.className = "hit";
+  hit.setAttribute("aria-label", "Open photo: " + (p.caption || ""));
+  hit.addEventListener("click", () => openPhoto(i, hit));
+  t.appendChild(hit);
+
   grid.appendChild(t);
 });
+
 function closeLb(){ lb.classList.remove("open"); if(lastFocus) lastFocus.focus(); }
 document.getElementById("closeLb").addEventListener("click", closeLb);
 lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+document.addEventListener("keydown", e => {
+  if(!lb.classList.contains("open")) return;
+  if(e.key === "Escape") closeLb();
+  if(e.key === "ArrowLeft") showPhoto(photoIdx - 1);
+  if(e.key === "ArrowRight") showPhoto(photoIdx + 1);
+});
 
 // nav: mobile menu, smooth scroll, active link
 const burger = document.querySelector(".burger");
@@ -168,7 +270,6 @@ function songCard(s){
   a.href = "https://open.spotify.com/" + s.type + "/" + s.id;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
-  a.textContent = "Open in Spotify";
   row.appendChild(a);
   el.appendChild(row);
   return el;
@@ -195,6 +296,7 @@ const SKILLS = [
   ["Python",       "Backend",    "python/python-original",         "Py",  "#3776ab"],
   ["GitHub",       "Tools",      "github/github-original",         "GH",  "#24292e", true],
   ["MySQL",        "Backend",    "mysql/mysql-original",           "My",  "#4479a1"],
+  ["C++",          "Backend",    "cplusplus/cplusplus-original",   "C++", "#00599c"]
 ];
 
 const PILL_ICONS = {
@@ -263,7 +365,7 @@ const FACTS = [
   'I have a cat named Theon, he is a British Shorthair.',
   'I want to try producing music, writing songs, and rapping.',
   'I am interested in exercise science, kinesiology, nutrition, and biomechanics.',
-  'I dream of becoming a lawyer but I think I can’t handle the stress of the field.',
+  'I dream of becoming a lawyer but I think I cannot handle the stress of the field.',
   'I like to listen or watch video essays that deep dives on any topic.',
   'I would pursue a degree in Philosophy if not for practical career paths.',
   'I geek out on anime especially the Neon Genesis Evangelion series.',
@@ -307,6 +409,150 @@ factBtn.addEventListener("click", () => {
   factFlower.style.transform = "rotate(" + spin + "deg)";
 
   const seen = FACTS.length - factBag.length;
-  factCount.textContent = factBag.length ? "Fact " + seen + " of " + FACTS.length : "That’s all " + FACTS.length + "! Press again to shuffle.";
+  factCount.textContent = factBag.length ? "Fact " + seen + " of " + FACTS.length : "That’s all " + FACTS.length + ". Press again to shuffle.";
   factBtn.textContent = "Another one";
+});
+
+
+// ================= Life & motion =================
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+// petal burst (used by flowers, the fact button and the email card)
+function burst(x, y, color){
+  if(reduced) return;
+  for(let i = 0; i < 10; i++){
+    const p = document.createElement("span");
+    p.className = "petal";
+    p.style.cssText = "left:" + x + "px;top:" + y + "px;background:" + color;
+    document.body.appendChild(p);
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 80;
+    p.animate([
+      { transform: "translate(-50%,-50%) scale(1) rotate(0deg)", opacity: 1 },
+      { transform: "translate(calc(-50% + " + Math.cos(a) * d + "px),calc(-50% + " + (Math.sin(a) * d + 30) + "px)) scale(.3) rotate(" + Math.random() * 360 + "deg)", opacity: 0 }
+    ], { duration: 900 + Math.random() * 400, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => p.remove();
+  }
+}
+
+// hero: staggered bloom-in, floating offsets, mouse parallax, petals on click
+const heroFlowers = [...document.querySelectorAll(".flower")];
+heroFlowers.forEach((f, i) => {
+  f.style.setProperty("--i", i);
+  f.style.setProperty("--d", (i * -0.8) + "s");
+  f.addEventListener("click", () => {
+    const r = f.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, f.style.getPropertyValue("--c").trim());
+  });
+});
+if(finePointer && !reduced){
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
+    heroFlowers.forEach((f, i) => {
+      const d = (i % 3 + 1) * 14;
+      f.style.setProperty("--px", (mx * d).toFixed(1) + "px");
+      f.style.setProperty("--py", (my * d).toFixed(1) + "px");
+    });
+  });
+  hero.addEventListener("pointerleave", () => heroFlowers.forEach(f => { f.style.setProperty("--px", "0px"); f.style.setProperty("--py", "0px"); }));
+}
+
+// hero: rotating tagline
+const tagline = document.getElementById("tagline");
+const PHRASES = ["Computer Science student", "Cybersecurity & Forensics", "Music lover", "Cat dad to Theon"];
+let phraseIdx = 0;
+tagline.textContent = PHRASES[0];
+if(!reduced) setInterval(() => {
+  tagline.classList.add("out");
+  setTimeout(() => { phraseIdx = (phraseIdx + 1) % PHRASES.length; tagline.textContent = PHRASES[phraseIdx]; tagline.classList.remove("out"); }, 350);
+}, 2800);
+
+// scroll progress bar, shrinking header, back-to-top flower
+const progressBar = document.getElementById("progress");
+const toTop = document.getElementById("toTop");
+const headerEl = document.querySelector("header");
+toTop.innerHTML = bloom("#e5a0b0", "#f8e79a");
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+let scrollTick = false;
+function onScroll(){
+  if(scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+    headerEl.classList.toggle("scrolled", window.scrollY > 40);
+    toTop.classList.toggle("show", window.scrollY > 700);
+    scrollTick = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// reveal on scroll
+if(!reduced){
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if(!en.isIntersecting) return;
+    const el = en.target;
+    el.classList.add("in");
+    setTimeout(() => { el.style.transitionDelay = ""; }, 1200);
+    io.unobserve(el);
+  }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("section.page h2, .lead, .fact-box, .pills, .chips, .timeline li, .skill, .card, .song, .tile").forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = ((i % 5) * 70) + "ms";
+    io.observe(el);
+  });
+}
+
+// 3D tilt on cards
+if(finePointer && !reduced){
+  document.querySelectorAll(".skill, .card, .tile").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = "perspective(700px) rotateX(" + (-y * 10).toFixed(1) + "deg) rotateY(" + (x * 10).toFixed(1) + "deg) translateY(-5px)";
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+}
+
+// big faded flowers drifting behind some sections
+[["about", 1, 1], ["skills", 4, 0], ["music", 8, 1], ["contact", 9, 0]].forEach(([id, fi, right]) => {
+  const s = document.getElementById(id);
+  if(!s) return;
+  const d = document.createElement("div");
+  d.className = "deco " + (right ? "r" : "l");
+  d.setAttribute("aria-hidden", "true");
+  d.innerHTML = bloom(FLOWERS[fi][1], FLOWERS[fi][2]);
+  s.appendChild(d);
+});
+
+// petals when you press the fact button
+factBtn.addEventListener("click", () => {
+  const r = factBtn.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top, FLOWERS[Math.floor(Math.random() * FLOWERS.length)][1]);
+});
+
+// contact: click the email card to copy it
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const p = b.querySelector("p"), old = p.textContent;
+  try { await navigator.clipboard.writeText(b.dataset.copy); p.textContent = "Copied!"; }
+  catch(_) { p.textContent = "Couldn’t copy. Select it manually."; }
+  const r = b.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, "#e5a0b0");
+  setTimeout(() => { p.textContent = old; }, 1600);
+}));
+
+// photo halo: a slowly turning flower behind your About photo
+document.getElementById("photoHalo").innerHTML = bloom("#e5a0b0", "#f8e79a");
+
+// easter egg: click your hero photo to flip it and show another picture
+const heroFlip = document.getElementById("heroFlip");
+heroFlip.addEventListener("click", () => {
+  const on = heroFlip.classList.toggle("flipped");
+  heroFlip.setAttribute("aria-pressed", on);
+  if(typeof burst === "function"){
+    const r = heroFlip.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, FLOWERS[Math.floor(Math.random() * FLOWERS.length)][1]);
+  }
 });
