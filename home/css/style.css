@@ -17,7 +17,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* nav */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav);color:var(--nav-text)}
 .bar{display:flex;align-items:center;justify-content:space-between;max-width:1800px;margin:0 auto;padding:0 44px;height:76px}
-.brand{font:inherit;font-size:1.9rem;color:var(--nav-text);background:none;border:0;cursor:pointer;padding:0}
+.brand {display: inline-flex;align-items: center;justify-content: center;flex: none;width: 46px;height: 46px;margin: 0;padding: 0;background: none;border: 0;border-radius: 50%;overflow: hidden;cursor: pointer;transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), box-shadow .25s;}
+.brand:hover {transform: scale(1.08);box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-text) 35%, transparent);}
+.brand img, .brand svg {display: block;width: 100%;height: 100%;object-fit: cover;object-position: center;border-radius: 50%;}
 nav ul{display:flex;gap:46px;list-style:none;margin:0;padding:0}
 nav a{color:var(--nav-text);text-decoration:none;font-size:1.5rem;padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s}
 nav a:hover,nav a.active{border-bottom-color:var(--nav-text)}
@@ -41,13 +43,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #e5a0b0;outline-offset:3p
 
 /* sections */
 section.page{max-width:1000px;margin:0 auto;padding:96px 28px 40px}
-section.page h2{font-size:2rem;margin:0 0 24px}
+section.page h2{font-size:2rem;}
 .lead{font-size:1.15rem;max-width:62ch}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .card h3{margin:0 0 4px;font-size:1.1rem}
 .card p{margin:0;color:var(--muted)}
-.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
+.timeline{list-style:none;margin:0 0 0 16px;padding:0 0 0 22px;border-left:3px solid var(--line)}
 .timeline li{position:relative;margin-bottom:26px}
 .timeline li:last-child{margin-bottom:0}
 .timeline li::before{content:"";position:absolute;left:-30px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--accent)}
@@ -111,7 +113,7 @@ body,header,.card,.tile,.chip{transition:background-color .3s,color .3s,border-c
 @media (max-width:760px){.songs{grid-template-columns:1fr}}
 
 /* skills */
-.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pills{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
 .pill{display:inline-flex;align-items:center;gap:9px;font:inherit;font-weight:500;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
 .pill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pill:hover{transform:translateY(-2px)}
@@ -237,7 +239,7 @@ header.scrolled .bar{height:62px}
 
 /* ===== gallery photos ===== */
 #gallery{max-width:1200px}
-.gallery{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:20px}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:20px}
 .tile.photo{position:relative;display:block;aspect-ratio:auto;height:100%;margin:0;padding:0;overflow:visible;perspective:1000px;border:6px solid var(--card);border-radius:20px;background:var(--card);box-shadow:0 10px 22px rgba(0,0,0,.22);cursor:default;transition:transform .25s,box-shadow .25s,rotate .3s}
 .tile.photo.reveal{transition-property:opacity,translate,transform,box-shadow,rotate;transition-duration:.7s,.7s,.25s,.25s,.3s}
 .tile.photo:hover{rotate:0deg;box-shadow:0 18px 36px rgba(0,0,0,.34)}
@@ -252,7 +254,7 @@ header.scrolled .bar{height:62px}
 .face.back{transform:rotateY(180deg)}
 .hit{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:14px;background:none;cursor:pointer}
 .expand{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(30,18,12,.65);color:#fff;cursor:pointer;opacity:0;transition:opacity .25s}
-.tile.photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:36px 16px 14px;border-radius:0 0 14px 14px;color:#fff;font-weight:500;background:linear-gradient(transparent,rgba(20,10,5,.78));opacity:0;translate:0 8px;transition:opacity .3s,translate .3s;pointer-events:none}
+.tile.photo figcaption {display: none;}
 .tile.photo:hover figcaption,.tile.photo:focus-within figcaption{opacity:1;translate:0 0}
 .tile.photo:hover .expand,.tile.photo:focus-within .expand{opacity:1}
 @media (hover:none){ .tile.photo figcaption,.expand{opacity:1;translate:0 0} }
@@ -260,9 +262,90 @@ header.scrolled .bar{height:62px}
 
 /* lightbox */
 .lightbox .panel{width:min(640px,100%)}
-.lightbox .panel img{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:14px}
+.lightbox .panel img{display:block;width:auto;height:auto;max-width:100%;max-height:65vh;border-radius:14px}
 #lbFlower{position:relative;perspective:900px}
 .expand{display:none}
 .lightbox .lb-nav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;padding:0;border-radius:50%;font-size:1.8rem;line-height:1;background:rgba(30,18,12,.7);color:#fff}
 .lightbox .lb-nav.prev{left:12px}
 .lightbox .lb-nav.next{right:12px}
+
+/* education layout + graduation cap */
+.education-layout{display:flex;align-items:center;justify-content:space-between;gap:32px;overflow-x:clip}
+.education-layout .timeline{flex:1;min-width:0}
+.grad-cap{flex:none;width:clamp(220px,36vw,400px);cursor:pointer;opacity:0;transform:translateX(180px) rotate(10deg) scale(.85);transition:opacity .8s ease,transform 1.1s cubic-bezier(.2,.9,.25,1.15)}
+.grad-cap.in{opacity:1;transform:none}
+.grad-cap svg{display:block;width:100%;height:auto;overflow:visible}
+.cap-bloom{transform-box:fill-box;transform-origin:center}
+.grad-cap.in .cap-bloom{animation:capSpin 40s linear infinite}
+.cap-drop{opacity:0;transform-box:fill-box;transform-origin:center}
+.grad-cap.in .cap-drop{animation:capDrop 1s .35s cubic-bezier(.3,1.5,.5,1) both}
+.grad-cap.in .cap-float{animation:capFloat 5s 1.5s ease-in-out infinite}
+.cap-tassel{transform-box:view-box;transform-origin:250px 116px}
+.grad-cap.in .cap-tassel{animation:tassel 3.2s 1.4s ease-in-out infinite}
+.spark{opacity:0;transform-box:fill-box;transform-origin:center}
+.grad-cap.in .spark{animation:twinkle 2.4s ease-in-out infinite}
+.grad-cap.in .s2{animation-delay:.6s}
+.grad-cap.in .s3{animation-delay:1.2s}
+.grad-cap.in .s4{animation-delay:1.8s}
+.grad-cap.toss svg{animation:capToss .9s cubic-bezier(.3,.8,.4,1)}
+@keyframes capSpin{to{transform:rotate(360deg)}}
+@keyframes capDrop{from{opacity:0;transform:translateY(-40px) rotate(-10deg)}to{opacity:1;transform:none}}
+@keyframes capFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tassel{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes capToss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-60px) rotate(200deg) scale(1.05)}100%{transform:translateY(0) rotate(360deg)}}
+@media (max-width:640px){ .education-layout{flex-direction:column;align-items:stretch} .grad-cap{align-self:center;width:min(300px,80vw)} }
+@media (prefers-reduced-motion:reduce){ .grad-cap{opacity:1;transform:none;transition:none} .cap-drop{opacity:1} .spark{opacity:1} .grad-cap *{animation:none!important} }
+
+
+/* ===== lightbox v2: pop-up animation + controls row ===== */
+.lightbox{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lightbox.open{animation:lbFade .25s ease backwards}
+.lightbox.open .panel{animation:lbPop .5s cubic-bezier(.2,1.25,.3,1) backwards}
+.lightbox.closing{animation:lbFadeOut .2s ease both}
+.lightbox.closing .panel{animation:lbPopOut .2s ease-in both}
+@keyframes lbFade{from{opacity:0}to{opacity:1}}
+@keyframes lbFadeOut{to{opacity:0}}
+@keyframes lbPop{from{opacity:0;transform:scale(.4) translateY(24px)}to{opacity:1;transform:none}}
+@keyframes lbPopOut{to{opacity:0;transform:scale(.88)}}
+
+.lb-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.lightbox .lb-nav{position:static;translate:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;font-size:1.8rem;line-height:1;background:var(--nav);color:var(--nav-text);transition:transform .15s}
+.lightbox .lb-nav:hover{transform:scale(1.12)}
+.lightbox .lb-nav:active{transform:scale(.92)}
+.lightbox .lb-nav[hidden]{display:none}
+
+.lb-in-right{animation:lbSlideR .35s cubic-bezier(.2,.9,.3,1) backwards}
+.lb-in-left{animation:lbSlideL .35s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes lbSlideR{from{opacity:0;transform:translateX(48px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes lbSlideL{from{opacity:0;transform:translateX(-48px) scale(.96)}to{opacity:1;transform:none}}
+.cap-in{animation:capIn .35s ease backwards}
+@keyframes capIn{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){ .lightbox.open,.lightbox.open .panel,.lb-in-right,.lb-in-left,.cap-in{animation:none} }
+
+
+/* ===== richer section backgrounds ===== */
+/* soft color glows + drifting petals (fixed behind the whole page) */
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{display: none;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .orb{opacity:.16} }
+:root[data-theme="dark"] .orb{opacity:.16}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,-60px) scale(1.18)}}
+.mote{position:absolute;bottom:-30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0;animation:moteRise linear infinite}
+@keyframes moteRise{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:.55}90%{opacity:.4}100%{transform:translateY(-110vh) translateX(var(--sx)) rotate(var(--rot));opacity:0}}
+
+/* dotted patches in section corners */
+#skills::before,#music::before,#contact::before,#education::before,#experience::before,#gallery::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:300px;height:300px;background-image:radial-gradient(circle,var(--accent) 2px,transparent 2.5px);background-size:26px 26px;opacity:.18;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+#skills::before,#music::before,#contact::before{top:100px;right:-60px}
+#education::before,#experience::before,#gallery::before{top:100px;left:-60px}
+
+/* flower divider at the top of each section */
+.divider{position:absolute;top:32px;left:28px;right:28px;display:flex;align-items:center;justify-content:center;gap:16px;pointer-events:none}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+.dv{display:block;width:26px;height:26px;animation:dvSpin 14s linear infinite}
+.dv:nth-child(2){width:34px;height:34px;animation-direction:reverse}
+.dv svg{display:block;width:100%;height:100%}
+@keyframes dvSpin{to{rotate:360deg}}
+
+@media (max-width:760px){ .orb{filter:blur(60px)} }
+@media (prefers-reduced-motion:reduce){ .orb,.mote,.cluster,.dv{animation:none} }
