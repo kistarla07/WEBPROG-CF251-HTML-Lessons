@@ -341,7 +341,7 @@ h3 {
 .flower-icon.pink { background-color: var(--pastel-pink); }
 .flower-icon.blue { background-color: var(--pastel-blue); }
 .flower-icon.butter { background-color: var(--pastel-butter); }
-.flower-icon.terracotta { background-color: var(--terracotta); color: #ffffff; }
+.flower-icon.terracotta { background-color: var(--terracotta);}
 
 .year-pill,
 .tag {
