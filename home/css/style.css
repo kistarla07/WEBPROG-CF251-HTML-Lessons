@@ -658,11 +658,11 @@ h3 {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 8rem; /* Slightly taller than your sticky header */
+  scroll-padding-top: 5.5rem; /* Slightly taller than your sticky header */
 }
 
 section[id] {
-  scroll-margin-top: 8rem;
+  scroll-margin-top: 5.5rem;
 }
 
 /* Responsive Breakpoints: Tablet & Mobile */
