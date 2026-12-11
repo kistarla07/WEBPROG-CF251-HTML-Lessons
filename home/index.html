@@ -1,12 +1,244 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Page Title</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kester Varona | Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="images/reiwebicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+  <script src="js/script.js" defer></script>
 </head>
 <body>
+  <div id="app">
+    <header class="site-header">
+      <div class="container nav-flex">
+        <a href="#top" class="brand">
+          <span class="flower-badge" aria-hidden="true">&#10047;</span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          :aria-expanded="mobileMenuOpen.toString()"
+          aria-controls="main-nav">
+          Menu
+        </button>
+        <nav id="main-nav" class="nav-links" :class="{ open: mobileMenuOpen }">
+          <a href="#about" @click="mobileMenuOpen = false">About</a>
+          <a href="#education" @click="mobileMenuOpen = false">Education</a>
+          <a href="#skills" @click="mobileMenuOpen = false">Skills</a>
+          <a href="#experience" @click="mobileMenuOpen = false">Experience</a>
+          <a href="#gallery" @click="mobileMenuOpen = false">Gallery</a>
+          <a href="#guestbook" @click="mobileMenuOpen = false">Guestbook</a>
+          <a href="resources.html" class="nav-pill">Resources</a>
+        </nav>
+      </div>
+    </header>
 
-<h1>My First WEBPROG Heading</h1>
-<p>My first paragraph.</p>
+    <main id="top">
+      <!-- Hero / Hook Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <p class="eyebrow">BS Computer Science with Specialization in Cybersecurity and Forensics</p>
+            <h1>Nagid Kester B. Varona</h1>
+            <p class="hero-intro">
+              I am currently a student at Asia Pacific College aspiring to be skilled in programming, fullstack development, and cybersecurity.
+            </p>
+            <div class="hero-actions">
+              <a href="#experience" class="btn btn-primary">View Projects</a>
+              <a href="#guestbook" class="btn btn-outline">Sign Guestbook</a>
+            </div>
+          </div>
 
+          <div class="hero-visual">
+            <div class="portrait-frame">
+              <img src="images/gradpic.jpg" alt="Portrait of Kester Varona" class="portrait-img">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pastel-dot dot-pink" aria-hidden="true"></span>
+            <h2>About Me</h2>
+          </div>
+          <div class="about-grid">
+            <article class="card">
+              <h3>Who I Am</h3>
+              <p>
+                I am a persistent student with a drive to learn about programming, fullstack development, and cybersecurity. My skills are average with room for improvements, but in time I hope to become a skilled programmer and developer.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Interests & Hobbies</h3>
+              <p>
+                Outside of school, I like going to the gym, listening to music, doomscrolling, eating and spending time with friends and family.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Educational Background Section -->
+      <section id="education" class="section section-alt">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pastel-dot dot-blue" aria-hidden="true"></span>
+            <h2>Educational Background</h2>
+          </div>
+          <div class="timeline-grid">
+            <article class="card timeline-card">
+              <span class="tag tag-sage">College • Present</span>
+              <h3>Asia Pacific College</h3>
+              <p class="subtitle">BSCS-SF</p>
+              <p>
+                Currently in the second year of the course, graduated the first year with Honors.
+              </p>
+            </article>
+            <article class="card timeline-card">
+              <span class="tag tag-pink">Senior High School</span>
+              <h3>Asia Pacific College</h3>
+              <p class="subtitle">STEM Strand</p>
+              <p>
+                Graduate of the STEM Strand with IT as specialization and under the SOCIT Bootcamp during Grade 12.
+              </p>
+            </article>
+            <article class="card timeline-card">
+              <span class="tag tag-butter">High School</span>
+              <h3>Domini Angelicus Integrated School</h3>
+              <p class="subtitle">Grade 7-10</p>
+              <p>
+                First introduction to programming through basic HTML code.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section (Vue.js Component) -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pastel-dot dot-sage" aria-hidden="true"></span>
+            <h2>Skills</h2>
+          </div>
+          <skills-component></skills-component>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pastel-dot dot-sage" aria-hidden="true"></span>
+            <h2>Experience & Projects</h2>
+          </div>
+          <div class="experience-filter-bar" role="group" aria-label="Filter experience and projects">
+            <button
+              v-for="category in experienceCategories"
+              :key="category"
+              type="button"
+              class="experience-filter-btn"
+              :class="{ active: selectedExperienceCategory === category }"
+              :aria-pressed="selectedExperienceCategory === category"
+              @click="selectedExperienceCategory = category">
+              {{ category }}
+            </button>
+          </div>
+          <div class="experience-grid">
+            <article
+              v-show="selectedExperienceCategory === 'All' || selectedExperienceCategory === 'Projects'"
+              class="card project-card">
+              <div class="card-top">
+                <span class="flower-icon blue" aria-hidden="true">&#10047;</span>
+                <span class="year-pill">2026</span>
+              </div>
+              <h3>Personal Profile Website</h3>
+              <p>
+                This personal profile website created using HTML, CSS, and Vue.js in compliance with WEBPROG Midterm Requirement.
+              </p>
+            </article>
+
+            <article
+              v-show="selectedExperienceCategory === 'All' || selectedExperienceCategory === 'Projects'"
+              class="card project-card">
+              <div class="card-top">
+                <span class="flower-icon pink" aria-hidden="true">&#10047;</span>
+                <span class="year-pill">2026</span>
+              </div>
+              <h3>TDEE & Nutrition Tracker</h3>
+              <p>
+                Developed a Python application using the Mifflin-St Jeor equation with dictionary-based food memory and daily caloric intake logging in compliance with DASTRUC Finals Requirement.
+              </p>
+            </article>
+
+            <article
+              v-show="selectedExperienceCategory === 'All' || selectedExperienceCategory === 'Experience'"
+              class="card project-card">
+              <div class="card-top">
+                <span class="flower-icon butter" aria-hidden="true">&#10047;</span>
+                <span class="year-pill">2026</span>
+              </div>
+              <h3>Tech Barangay: AWS x WordPress x Notion</h3>
+              <p>
+                SOCIT Fest 2026 workshop on how to build a website, running it in the cloud, and organizing work.
+              </p>
+            </article>
+
+            <article
+              v-show="selectedExperienceCategory === 'All' || selectedExperienceCategory === 'Experience'"
+              class="card project-card">
+              <div class="card-top">
+                <span class="flower-icon terracotta" aria-hidden="true">&#10047;</span>
+                <span class="year-pill">2025</span>
+              </div>
+              <h3>IBM SkillsBuild Agile Explorer</h3>
+              <p>
+                Completed agile methodology training and earned the Agile Explorer digital credential focused on iterative software delivery.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vue.js Picture Gallery Component Section -->
+      <section id="gallery" class="section section-alt">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pastel-dot dot-butter" aria-hidden="true"></span>
+            <h2>Gallery</h2>
+          </div>
+          <p class="section-lead">Filter the images using interactive Vue.js gallery component.</p>
+          <gallery-component :items="galleryItems"></gallery-component>
+        </div>
+      </section>
+
+      <!-- Vue.js Guestbook / Comments Form Component Section -->
+      <section id="guestbook" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pastel-dot dot-pink" aria-hidden="true"></span>
+            <h2>Visitor Guestbook & Feedback</h2>
+          </div>
+          <p class="section-lead">Leave your thoughts, recommendations, or website suggestions below.</p>
+          <guestbook-component></guestbook-component>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Link to Separate Resources Page -->
+    <footer class="site-footer">
+      <div class="container footer-flex">
+        <p>&copy; 2026 Nagid Kester B. Varona</p>
+        <a href="resources.html" class="footer-link">View Website Resources &rarr;</a>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
