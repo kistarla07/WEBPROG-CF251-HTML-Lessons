@@ -762,12 +762,3 @@ if(!reduced){
   }
 }
 document.body.prepend(ambient);
-
-// little flower divider at the top of every section except About
-document.querySelectorAll("section.page:not(#about)").forEach((s, i) => {
-  const d = document.createElement("div");
-  d.className = "divider";
-  d.setAttribute("aria-hidden", "true");
-  d.innerHTML = [i % 10, (i + 3) % 10, (i + 6) % 10].map(n => '<span class="dv">' + bloom(FLOWERS[n][1], FLOWERS[n][2]) + '</span>').join("");
-  s.prepend(d);
-});
