@@ -49,12 +49,12 @@ FLOWERS.forEach(([name,c,k,s,l,t,r]) => {
 //     size          : "wide" (2 across), "tall" (2 down) or "big" (2 x 2). Leave it out for a normal tile.
 //     back          : a second photo. Clicking the tile flips it to show this one (the easter egg).
 const PHOTOS = [
-  ["images/family.jpg", "Family photo with parents, brother, sister-in-law, and niece."],
+  ["images/family.jpg", "Family photo with parents, brother, sister-in-law, and niece"],
   { src: "images/theon.jpg", caption: "My cat Theon", pos: "center", back: "images/baby.jpg", backCaption: "hihihi💗" },
-  ["images/shs.jpg", "Christmas party with classmates and adviser during Senior High School at APC."],
-  ["images/gang.jpg", "Graduation photoshoot with friends (insert Baste and Richard)."],
-  ["images/gym.jpg", "In the gym with our coach friend."],
-  ["images/me.jpg", "Me, no filter."]
+  ["images/shs.jpg", "Christmas party with classmates and adviser during Senior High School at APC"],
+  ["images/gang.jpg", "Graduation photoshoot with friends (insert Baste and Richard)"],
+  ["images/gym.jpg", "In the gym with our coach friend"],
+  ["images/me.jpg", "Me"]
 ];
 const ITEMS = PHOTOS.map(p => Array.isArray(p) ? { src: p[0], caption: p[1] || "" } : p);
 
