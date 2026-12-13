@@ -1,12 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Page Title</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kester Varona | Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="images/reiwebicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-<h1>My First WEBPROG Heading</h1>
-<p>My first paragraph.</p>
+<header>
+  <div class="bar">
+    <button class="brand" data-go="top" aria-label="Back to top">
+      <img src="images/headericon.png" alt="" width="38" height="38">
+    </button>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode"></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
+<main>
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <button class="hero-flip" id="heroFlip" type="button" aria-pressed="false" aria-label="Flip my photo">
+        <span class="flip-inner">
+          <img class="hero-photo front" src="images/gradpic.jpg" alt="Photo of Kester" width="160" height="160" onerror="this.style.display='none'">
+          <img class="hero-photo back" src="images/theoneasteregg.jpg" alt="Another photo of Kester" width="160" height="160" onerror="document.getElementById('heroFlip').disabled=true;this.remove()">
+        </span>
+      </button>
+      <h1>Hey, I'm Kester</h1>
+      <p>Welcome to my Personal Profile Webpage</p>
+      <p class="tagline" id="tagline"></p>
+    </div>
+  </section>
+
+  <section class="page" id="about">
+    <h2>About</h2>
+
+    <div class="about-intro">
+      <div class="about-photo">
+        <div class="photo-halo" id="photoHalo" aria-hidden="true"></div>
+        <img class="photo-img" src="images/kester.jpg" alt="Photo of Kester" width="400" height="400" loading="lazy" onerror="this.closest('.about-photo').hidden=true">
+      </div>
+      <p class="lead">I'm currently a student at Asia Pacific College pursuing a degree in Computer Science with Specialization in Cybersecurity and Forensics aspiring to be skilled in programming, fullstack development, and cybersecurity.</p>
+    </div>
+
+    <div class="fact-box" id="factBox">
+      <div class="fact-flower" id="factFlower" aria-hidden="true"></div>
+      <div class="fact-body">
+        <p class="fact-label">Random facts about me</p>
+        <p class="fact-text" id="factText" aria-live="polite">Press the button to know more about me.</p>
+        <div class="fact-actions">
+          <button class="fact-btn" id="factBtn" type="button">Surprise me</button>
+          <span class="fact-count" id="factCount"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="education">
+    <h2>Education</h2>
+    <div class="education-layout">
+      <ul class="timeline">
+        <li><h3>Asia Pacific College</h3><span>BSCS-SF · 2025 – Present</span></li>
+        <li><h3>Asia Pacific College</h3><span>STEM · 2023 – 2025</span></li>
+        <li><h3>Domini Angelicus Integrated School</h3><span>High School · 2019 – 2023</span></li>
+      </ul>
+      <div class="grad-cap" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="page" id="skills">
+    <h2>Skills</h2>
+    <div class="pills" id="skillFilters" role="group" aria-label="Filter skills"></div>
+    <div class="skills" id="skillGrid"></div>
+  </section>
+
+  <section class="page" id="experience">
+      <h2>Experience</h2>
+      <div class="pills" role="group" aria-label="Filter experience">
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          <span>All</span>
+        </button>
+        <button class="pill" type="button" data-filter="web" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>Web</span>
+        </button>
+        <button class="pill" type="button" data-filter="school" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+          <span>School</span>
+        </button>
+      </div>
+      <div class="grid">
+        <article class="card" data-type="web"><h3>Personal Profile Webpage</h3><p>This site, built with HTML, CSS and JavaScript.</p></article>
+        <article class="card" data-type="school"><h3>Tech Barangay: AWS x WordPress x Notion</h3><p>SOCIT Fest 2026 workshop on how to build a website, running it in the cloud, and organizing work.</p></article>
+      </div>
+    </section>
+
+  <section class="page" id="music">
+    <h2>Music <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
+    <p class="lead">Get to know me through songs I listen to.</p>
+    <div class="songs" id="songList"></div>
+  </section>
+
+  <section class="page" id="gallery">
+    <h2>Gallery</h2>
+    <div id="galleryApp"></div>
+  </section>
+  <section class="page" id="contact">
+    <h2>Contact</h2>
+    <p class="lead">You can reach out and communicate through the cards below.</p>
+    <div class="contact-grid">
+      <button class="card contact-card" type="button" data-copy="nbvarona@student.apc.edu.ph"><span class="ct-title">Email</span><span class="ct-text">nbvarona@student.apc.edu.ph</span></button>
+      <a class="card contact-card" href="https://github.com/kistarla07" target="_blank" rel="noopener noreferrer"><h3>GitHub</h3><p>kistarla07</p></a>
+      <a class="card contact-card" href="https://www.linkedin.com/in/kester-varona-732756288/" target="_blank" rel="noopener noreferrer"><h3>LinkedIn</h3><p>Kester Varona</p></a>
+    </div>
+    <div id="guestbookApp"></div>
+  </section>
+</main>
+
+<footer>I hid some easter eggs you can find in this website:) © 2026 Nagid Kester B. Varona · <a href="resources.html">Resources</a></footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"></button>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.4.38/dist/vue.global.prod.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
