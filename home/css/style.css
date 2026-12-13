@@ -398,3 +398,18 @@ footer a{color:inherit;text-decoration:underline}
 .res-item h3{margin:0 0 4px;font-size:1.1rem}
 .res-item p{margin:0;color:var(--muted);overflow-wrap:anywhere}
 .res-item a{color:var(--accent);overflow-wrap:anywhere}
+
+.card a.card-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.card a.card-link:hover {
+  color: var(--accent);
+  opacity: 0.85;
+}
